@@ -1,0 +1,96 @@
+# My Git Commands Reference
+Personal cheat sheet — updated as I learn. Each command has a short "what it does" comment.
+
+---
+
+## Setup (one-time)
+```bash
+git config --global user.name "Your Name"        # sets your commit author name
+git config --global user.email "you@example.com" # sets your commit author email
+git config --global init.defaultBranch main       # makes new repos default to 'main' branch
+```
+
+## Starting a repo
+```bash
+git init                    # turns current folder into a Git repo (creates .git/)
+git status                  # shows current state: staged / unstaged / untracked files
+```
+
+## Staging & Committing
+```bash
+git add <file>               # stage a specific file (working dir -> staging area)
+git add .                    # stage everything changed/new in current folder
+git commit -m "message"      # save staged changes as a permanent snapshot (commit)
+git commit --amend           # edit the most recent commit (message and/or content)
+```
+
+## Viewing history
+```bash
+git log                          # full commit history (hash, author, date, message)
+git log --oneline                # compact history: short hash + message only
+git log --oneline --graph --all  # visual graph of ALL branches + where they diverge
+git show                         # full details + diff of the latest commit (HEAD)
+git show HEAD~1                  # same, but for the commit before HEAD
+git show <hash>                  # same, but for a specific commit
+```
+
+## Diffs
+```bash
+git diff              # shows unstaged changes (working dir vs staging)
+git diff --staged     # shows staged changes (staging vs last commit)
+```
+
+## .gitignore
+```text
+# put patterns in a file named .gitignore (no quotes! plain text, one per line)
+.env
+*.log
+```
+```bash
+git rm --cached <file>   # stop tracking a file that's ALREADY committed (gitignore won't work retroactively)
+```
+
+## Branching
+```bash
+git branch                 # list local branches (* = current one)
+git branch <name>          # create a new branch (doesn't switch to it)
+git switch <name>          # move to an existing branch
+git switch -c <name>       # create AND switch to a new branch in one step
+git branch -d <name>       # delete a branch (safe — only if merged)
+git branch -D <name>       # force delete a branch (even if unmerged)
+```
+
+## Merging
+```bash
+git switch main            # go to the branch you want to merge INTO
+git merge <branch>         # merge <branch> into your current branch
+# - Fast-forward: happens if current branch hasn't moved since branching off. No merge commit.
+# - True merge: happens if both branches diverged. Creates a merge commit with 2 parents.
+```
+
+## Remotes / GitHub
+```bash
+git remote add origin <url>    # link local repo to a GitHub repo (one-time)
+git remote -v                  # show linked remotes (fetch + push URLs)
+git push -u origin main        # push commits to GitHub + set upstream tracking (first time)
+git push origin <branch>       # push commits from a specific branch
+git push                       # push again later (works without extra args, thanks to -u)
+git pull                       # fetch + merge latest changes from GitHub into current branch
+```
+
+---
+
+## Concepts (not commands, but need to remember)
+
+- **Working directory** → where you edit files
+- **Staging area** → draft of your next commit (`git add` puts things here)
+- **Commit** → permanent saved snapshot with a unique hash
+- **HEAD** → pointer to where you currently are (usually points at a branch)
+- **Branch** → a movable label pointing at a commit
+- **Fast-forward merge** → target branch just moves forward, no new commit
+- **True/3-way merge** → both branches diverged, so Git creates a merge commit with 2 parents
+- **`git push` only sends commits** — never staged-but-uncommitted changes
+
+---
+
+*(To be continued: rebase, conflicts, cherry-pick, stash, reset vs revert, reflog...)*
