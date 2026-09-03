@@ -2,3 +2,4 @@
 "This is my Git practice repo." 
 "Fixed typo in README" 
 "updated homepage text" 
+"fixed Readme" 
