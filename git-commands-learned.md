@@ -78,6 +78,25 @@ git push                       # push again later (works without extra args, tha
 git pull                       # fetch + merge latest changes from GitHub into current branch
 ```
 
+## Reading branch state
+```bash
+git branch                      # lists local branches, * marks current one
+git status                      # also tells you "ahead of origin/main by N commits" — how many local commits aren't pushed yet
+```
+
+## Confirming fast-forward vs true merge (how to tell from output/log)
+```bash
+# Fast-forward merge:
+# - Git literally prints "Fast-forward" in the output
+# - In the graph, both branch labels end up pointing at the SAME commit
+# - No new merge commit is created
+
+# True merge:
+# - Git prints "Merge made by the 'ort' strategy" (or opens editor for a merge message)
+# - The resulting commit has TWO parents (visible as a fork + rejoin "diamond" shape in the graph)
+# - Happens when both branches have diverged (both moved independently from their common ancestor)
+```
+
 ---
 
 ## Concepts (not commands, but need to remember)
@@ -90,6 +109,8 @@ git pull                       # fetch + merge latest changes from GitHub into c
 - **Fast-forward merge** → target branch just moves forward, no new commit
 - **True/3-way merge** → both branches diverged, so Git creates a merge commit with 2 parents
 - **`git push` only sends commits** — never staged-but-uncommitted changes
+- **Fast-forward merge** happens only if the branch you're merging INTO hasn't moved since you branched off
+- **True merge (merge commit)** happens when both branches diverged — the merge commit has 2 parents
 
 ---
 
